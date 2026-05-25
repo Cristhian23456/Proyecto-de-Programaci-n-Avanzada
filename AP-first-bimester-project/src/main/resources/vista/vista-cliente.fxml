@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<VBox xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.restaurante.pedidos.presentacion.controladores.ControladorCliente"
+      alignment="TOP_CENTER"
+      spacing="16"
+      styleClass="screen">
+	<padding>
+		<Insets top="32" right="32" bottom="32" left="32"/>
+	</padding>
+
+	<Label text="🔍 Consultar Estado de Pedido" styleClass="title"/>
+
+	<!-- Búsqueda -->
+	<HBox spacing="8" alignment="CENTER">
+		<TextField fx:id="campoCodigo"
+		           promptText="Ej: PED-ABC123"
+		           prefWidth="260"/>
+		<Button fx:id="btnConsultar" text="Consultar" onAction="#consultar"/>
+		<Button text="Limpiar" onAction="#limpiar"/>
+	</HBox>
+
+	<Label fx:id="lblMensaje" text="" styleClass="status" wrapText="true"/>
+
+	<!-- Panel de resultado (oculto hasta que se consulte) -->
+	<VBox fx:id="panelResultado" spacing="10" styleClass="result-card" visible="false" managed="false">
+		<padding>
+			<Insets top="16" right="16" bottom="16" left="16"/>
+		</padding>
+
+		<Label fx:id="lblCodigoPedido" styleClass="label-codigo"/>
+		<Label fx:id="lblEstado"       styleClass="label-estado"/>
+		<Label fx:id="lblTiempoRestante"/>
+		<Separator/>
+		<Label fx:id="lblCliente"/>
+		<Label fx:id="lblDireccion" wrapText="true"/>
+		<Label fx:id="lblTotal"/>
+		<Label fx:id="lblPrioritario" styleClass="label-prioritario"/>
+		<Separator/>
+		<Label text="Items:" style="-fx-font-weight: bold;"/>
+		<Label fx:id="lblItems" wrapText="true"/>
+	</VBox>
+
+	<Region VBox.vgrow="ALWAYS"/>
+	<Button text="Cerrar" onAction="#cerrarVentana" styleClass="exit-button"/>
+</VBox>

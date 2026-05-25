@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<BorderPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.restaurante.pedidos.presentacion.controladores.ControladorCocinero"
+            styleClass="screen">
+	<padding>
+		<Insets top="16" right="16" bottom="16" left="16"/>
+	</padding>
+
+	<top>
+		<HBox alignment="CENTER_LEFT" spacing="12" style="-fx-padding: 0 0 12 0;">
+			<Label text="👨‍🍳 Cola de Preparación" styleClass="title"/>
+			<Region HBox.hgrow="ALWAYS"/>
+			<Label fx:id="lblEstadoConexion" text="Cargando..." styleClass="status"/>
+			<Button fx:id="btnRefrescar" text="🔄 Refrescar" onAction="#cargarColaPreparacion"/>
+			<Button text="Cerrar" onAction="#cerrarVentana" styleClass="exit-button"/>
+		</HBox>
+	</top>
+
+	<center>
+		<ScrollPane fitToWidth="true">
+			<VBox fx:id="contenedorCola" spacing="10">
+				<padding>
+					<Insets top="8" right="8" bottom="8" left="8"/>
+				</padding>
+			</VBox>
+		</ScrollPane>
+	</center>
+</BorderPane>
